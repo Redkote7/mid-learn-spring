@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+
+
+
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <title>Таблица</title>
+    <style type="text/css">
+        TABLE {
+            width: 300px; /* Ширина таблицы */
+            border-collapse: collapse; /* Убираем двойные линии между ячейками */
+        }
+        TD, TH {
+            padding: 3px; /* Поля вокруг содержимого таблицы */
+            border: 1px solid black; /* Параметры рамки */
+        }
+        TH {
+            background: #b0e0e6; /* Цвет фона */
+        }
+    </style>
+</head>
+<body>
+<div> Изменить данные: </div>
+<form th:action="@{/editSave/{id}(id=${user.id})}" method="post" th:object="${user}">
+    <div>
+        <label>UserName:</label>
+        <input type="text" th:field="*{userName}" />
+    </div>
+    <div>
+        <label>LastName:</label>
+        <input type="text" th:field="*{lastName}" />
+    </div>
+    <div>
+        <label>Email:</label>
+        <input type="email" th:field="*{email}" />
+    </div>
+    <div>
+        <label>Password:</label>
+        <input type="password" th:field="*{password}" />
+    </div>
+    <div>
+        <label>Age:</label>
+        <input type="number" th:field="*{age}" />
+    </div>
+    <button type="submit" th:onclick="@{/save}"> Изменить</button>
+</form>
+
+</body>
+</html>

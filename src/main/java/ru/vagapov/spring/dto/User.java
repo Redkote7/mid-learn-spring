@@ -3,22 +3,45 @@ package ru.vagapov.spring.dto;
 import java.util.Objects;
 
 /**
- * Это называется Джава-дока, документация разработчика для лучшей читаймости кода
- * Удалите эти надписи и над этим классом и над каждым полем поставьте такие доки с обьяснением для чего класс и поле
- * Таким же образом добавьте доку во все интерфейсы
+ *Класс ДТО предназначен для связи и передачи данных между классами UserDaoImpl (ДАО) и UserServiceImpl (Сервисом)
  */
 public class User {
 
+    /**
+     * ID пользователя
+     */
+
     private Long id;
+
+    /**
+     * Имя пользователя
+     */
     private String userName;
+
+    /**
+     * Фамилия пользователя
+     */
     private String lastName;
+
+    /**
+     * Электронная почта
+     */
     private String email;
+
+    /**
+     * Пароль
+     */
     private String password;
+
+    /**
+     * Возраст пользователя
+     */
     private Integer age;
 
     public User() {}
 
     public User(Long id, String userName, String lastName, String email, String password, Integer age) {
+
         this.id = id;
         this.userName = userName;
         this.lastName = lastName;
@@ -47,9 +70,7 @@ public class User {
         return password;
     }
 
-    public void setId(Long id) {
-        this.id = id;
-    }
+    public void setId(Long id) {this.id = id;}
 
     public void setUserName(String userName) {
         this.userName = userName;
@@ -73,6 +94,7 @@ public class User {
 
     public void setAge(Integer age) {
         this.age = age;
+        if (age < 1) { throw new IllegalArgumentException ("Возраст должен быть больше 0");}
     }
 
     @Override

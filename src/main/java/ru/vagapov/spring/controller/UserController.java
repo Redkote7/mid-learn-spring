@@ -1,18 +1,16 @@
 package ru.vagapov.spring.controller;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.*;
 import ru.vagapov.spring.dto.User;
 import ru.vagapov.spring.entity.UserEntity;
 import ru.vagapov.spring.service.UserService;
 
 import java.util.List;
 
-
+@Controller
 public class UserController {
 
     @Autowired
@@ -20,7 +18,7 @@ public class UserController {
 
     @GetMapping("/")
     public String home(Model model) {
-        userService.createUser(null);
+        //userService.createUser(null);
         List<User> users = userService.findAll();
         model.addAttribute("users", users);
         return "index";
@@ -28,15 +26,34 @@ public class UserController {
 
     @RequestMapping("/new")
     public String newUserForm(Model model) {
-        UserEntity user = new UserEntity();
+        User user = new User();
         model.addAttribute("user", user);
-        return "new_user";
+        return "createUser";
     }
 
     @RequestMapping(value = "/save", method = RequestMethod.POST)
     public String saveUser(@ModelAttribute("user") User user) {
         userService.createUser(user);
         return "redirect:/";
+    }
+
+    @RequestMapping("/delete/{id}")
+    public String delete(@PathVariable Long id) {
+        userService.deleteUser(id);
+        return "redirect:/";
+    }
+
+    @RequestMapping("/edit/{id}")
+    public String edit(@PathVariable Long id, Model model) {
+        User user = userService.findById(id);
+        model.addAttribute("user", user);
+        return "updateUser";
+    }
+
+    @PostMapping("editSave/{id}")
+    public String editUser(@PathVariable Long id, @ModelAttribute User user) {
+        userService.updateUser(user, id);
+    return "redirect:/";
     }
 
     //добавьте url на удаление = /delete который принимает id пользака, после перебрасывает на основную страницу
