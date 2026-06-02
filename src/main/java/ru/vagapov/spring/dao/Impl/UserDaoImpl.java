@@ -1,9 +1,12 @@
 package ru.vagapov.spring.dao.Impl;
 
+import org.apache.catalina.User;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 import ru.vagapov.spring.dao.UserDao;
-import ru.vagapov.spring.dto.User;
 import ru.vagapov.spring.entity.UserEntity;
 import ru.vagapov.spring.mappers.UserMapper;
 
@@ -11,6 +14,7 @@ import javax.persistence.EntityManager;
 import javax.persistence.PersistenceContext;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 import static ru.vagapov.spring.mappers.UserMapper.toDto;
 
@@ -50,7 +54,12 @@ public class UserDaoImpl implements UserDao {
     @Override
     @Transactional
     public UserEntity findUserByUserName(String userName) {
-        return entityManager.createQuery("SELECT u FROM UserEntity u WHERE u.userName = :userName", UserEntity.class).setParameter("userName", userName).getSingleResult();
+         List <UserEntity> userEntityList= entityManager.createQuery("SELECT u FROM UserEntity u WHERE u.userName = :userName", UserEntity.class).setParameter("userName", userName).getResultList();
+
+        if (!userEntityList.isEmpty()) {
+            UserEntity userEntity = userEntityList.get(0);
+
+         return userEntity;} else { return null;}
     }
 
     @Override

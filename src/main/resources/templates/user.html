@@ -11,7 +11,9 @@
 <html>
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    <div> Список пользователей  </div>
+    <div>Добро пожаловать, </div> <td><span th:text="${user.getUserName()}"> UserName </span></td>
+    <div>   </div>
+    <div> Ваши данные:  </div>
     <title>Учебный проект - Главная страница </title>
     <style type="text/css">
         TABLE {
@@ -31,31 +33,25 @@
 
 <table>
     <thead>
-        <th> Id </th>
-        <th> UserName </th>
-        <th> LastName </th>
-        <th> Email </th>
-        <th> Password </th>
-        <th> Age </th>
-        <th>Изменить данные</th>
-        <th>Удалить</th>
+    <th> Id </th>
+    <th> UserName </th>
+    <th> LastName </th>
+    <th> Email </th>
+    <th> Age </th>
     </thead>
     <tbody>
-    <tr th:each="user : ${users}">
+
         <td><span th:text="${user.getId()}"> Id </span></td>
         <td><span th:text="${user.getUserName()}"> UserName </span></td>
         <td><span th:text="${user.getLastName()}"> LastName </span></td>
         <td><span th:text="${user.getEmail()}"> Email </span></td>
-        <td><span th:text="${user.getPassword()}"> Password </span></td>
         <td><span th:text="${user.getAge()}"> Age </span></td>
-        <td><a th:href="@{edit/{id}(id=${user.id})}" class="btn btn-danger">Изменить</a></td>
-        <td><a th:href="@{/delete/{id}(id=${user.id})}" class="btn btn-danger">Удалить</a></td>
-    </tr>
+
     </tbody>
 </table>
-</body>
+
 
 <div> </div>
-
-<a href=/new> Добавить пользователя</a>
+<a href="/logout"> Выйти из учетной записи</a>
+</body>
 </html>

@@ -1,6 +1,7 @@
 package ru.vagapov.spring.service;
 
 import ru.vagapov.spring.dto.User;
+import ru.vagapov.spring.entity.UserEntity;
 
 import java.util.List;
 
@@ -35,4 +36,5 @@ public interface UserService {
     List<User> findAll();
 
     List<User> findAllUsersByLastName(String lastName);
+
 }
