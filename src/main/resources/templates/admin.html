@@ -11,8 +11,18 @@
 <html>
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    <div> Список пользователей  </div>
     <title>Учебный проект - Главная страница </title>
+    <header>
+        <h2 th:text="${appName}">Учебный проект</h2>
+        <nav>
+            <a th:href="@{/}">Главная</a> |
+            <a th:href="@{/user}">Мой профиль</a> |
+            <a th:href="@{/logout}">Выйти</a>
+        </nav>
+    </header>
+    <br>
+    <div> Список пользователей:  </div>
+
     <style type="text/css">
         TABLE {
             width: 300px; /* Ширина таблицы */
@@ -31,14 +41,14 @@
 
 <table>
     <thead>
-        <th> Id </th>
-        <th> UserName </th>
-        <th> LastName </th>
-        <th> Email </th>
-        <th> Password </th>
-        <th> Age </th>
-        <th>Изменить данные</th>
-        <th>Удалить</th>
+    <th> Id </th>
+    <th> UserName </th>
+    <th> LastName </th>
+    <th> Email </th>
+    <th> Password </th>
+    <th> Age </th>
+    <th>Изменить данные</th>
+    <th>Удалить</th>
     </thead>
     <tbody>
     <tr th:each="user : ${users}">
@@ -49,15 +59,18 @@
         <td><span th:text="${user.getPassword()}"> Password </span></td>
         <td><span th:text="${user.getAge()}"> Age </span></td>
         <td><a th:href="@{admin/edit/{id}(id=${user.id})}" class="btn btn-danger">Изменить</a></td>
-        <td><a th:href="@{admin//delete/{id}(id=${user.id})}" class="btn btn-danger">Удалить</a></td>
+        <td><a th:href="@{admin/delete/{id}(id=${user.id})}" class="btn btn-danger">Удалить</a></td>
     </tr>
     </tbody>
 </table>
 </body>
+<br>
 
-<div> </div>
+<a th:href="@{/admin/new}"
+   class="btn btn-success"
+   style="padding: 10px 20px; background: #28a745; color: white; text-decoration: none; border-radius: 5px; display: inline-block;">
+    Добавить пользователя
+</a>
 
-<a href=admin/new> Добавить пользователя</a>
-<div> </div>
-<a href=/logout> Выйти из учетной записи</a>
+
 </html>

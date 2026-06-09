@@ -1,0 +1,113 @@
+package ru.vagapov.spring.entity;
+
+import javax.persistence.*;
+import java.time.LocalDate;
+
+@Entity
+@Table(name="books")
+public class BookEntity {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @ManyToOne
+    @JoinColumn(name = "owner_id")
+    private UserEntity owner;
+
+    private String bookTitle;
+
+    private String author;
+
+    private int numberOfPages;
+
+    private int rentPrice;
+
+    private LocalDate startOfRent;
+
+    private LocalDate endOfRent;
+
+    private int rentCount;
+
+    private boolean inRental;
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setOwner(UserEntity owner) {
+        this.owner = owner;
+    }
+
+    public UserEntity getOwner() {
+        return owner;
+    }
+
+    public String getAuthor() {
+        return author;
+    }
+
+    public void setAuthor(String author) {
+        this.author = author;
+    }
+
+    public int getNumberOfPages() {
+        return numberOfPages;
+    }
+
+    public void setNumberOfPages(int numberOfPages) {
+        this.numberOfPages = numberOfPages;
+    }
+
+    public int getRent() {
+        return rentPrice;
+    }
+
+    public void setRent(int rent) {
+        this.rentPrice = rentPrice;
+    }
+
+    public LocalDate getStartOfRent() {
+        return startOfRent;
+    }
+
+    public void setStartOfRent(LocalDate startOfRent) {
+        this.startOfRent = startOfRent;
+    }
+
+    public LocalDate getEndOfRent() {
+        return endOfRent;
+    }
+
+    public void setEndOfRent(LocalDate endOfRent) {
+        this.endOfRent = endOfRent;
+    }
+
+    public int getRentCount() {
+        return rentCount;
+    }
+
+    public void setRentCount(int rentCount) {
+        this.rentCount = rentCount;
+    }
+
+    public boolean getInRental() {
+        return inRental;
+    }
+
+    public void setInRental(boolean inRental) {
+        this.inRental = inRental;
+    }
+
+    public String getBookTitle() {
+        return bookTitle;
+    }
+
+    public void setBookTitle(String bookTitle) {
+        this.bookTitle = bookTitle;
+    }
+}

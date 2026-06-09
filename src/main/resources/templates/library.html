@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<!--<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">-->
+<!--<html lang="en">-->
+<!--<head>-->
+<!--    <meta charset="UTF-8">-->
+<!--    <title>Cars</title>-->
+<!--</head>-->
+<!--<body>-->
+
+
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+    <title>Библиотека книг</title>
+    <!-- Шапка -->
+    <header>
+        <h1 th:text="${appName}">Библиотека</h1>
+        <nav>
+            <a th:href="@{/}">Главная</a> |
+            <a th:href="@{/user}">Мой профиль</a> |
+            <a th:href="@{/logout}">Выйти</a>
+        </nav>
+    </header>
+
+    <h4> Добро пожаловать в онлайн-библиотеку, список всех книг представлен ниже.  </h4>
+    <div> </div>
+    <style type="text/css">
+        TABLE {
+            width: 300px; /* Ширина таблицы */
+            border-collapse: collapse; /* Убираем двойные линии между ячейками */
+        }
+        TD, TH {
+            padding: 3px; /* Поля вокруг содержимого таблицы */
+            border: 1px solid black; /* Параметры рамки */
+        }
+        TH {
+            background: #1b8abb; /* Цвет фона */
+        }
+    </style>
+</head>
+<body style="background-color: lightgrey;">
+
+<table>
+    <thead>
+        <th> Название книги </th>
+        <th> Автор </th>
+        <th> Количество страниц </th>
+        <th> Стоимость аренды, руб </th>
+        <th> Начало аренды </th>
+        <th> Конец аренды </th>
+        <th> Сколько раз арендовали </th>
+        <th> Взять в аренду </th>
+    </thead>
+    <tbody>
+    <tr th:each="book : ${books}">
+        <td><span th:text="${book.getBookTitle()}"> Book Title </span></td>
+        <td><span th:text="${book.getAuthor()}"> Author </span></td>
+        <td><span th:text="${book.getNumberOfPages()}"> Number of pages </span></td>
+        <td><span th:text="${book.getRent()}"> Rent </span></td>
+        <td><span th:text="${book.getStartOfRent()}"> Start of rent </span></td>
+        <td><span th:text="${book.getEndOfRent()}"> End of rent </span></td>
+        <td><span th:text="${book.getRentCount()}"> Rent count </span></td>
+        <td><span th:text="${book.getInRental()}"> In Rental </span></td>
+    </tr>
+    </tbody>
+</table>
+<br><br>
+
+<a th:href="@{/library/new}"
+   class="btn btn-success"
+   style="padding: 10px 20px; background: #28a745; color: white; text-decoration: none; border-radius: 5px; display: inline-block;">
+    Добавить книгу
+
+</a>
+
+</body>
+
+
+
+<div> </div>
+</html>

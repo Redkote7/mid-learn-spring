@@ -22,7 +22,7 @@
 </head>
 <body>
 <div> Добавить пользователя: </div>
-<form th:action="@{/save}" method="post" th:object="${user}">
+<form th:action="@{/admin/save}" method="post" th:object="${user}">
     <div>
         <label>UserName:</label>
         <input type="text" th:field="*{userName}" />
@@ -43,7 +43,12 @@
         <label>Age:</label>
         <input type="number" th:field="*{age}" />
     </div>
-    <button type="submit" th:onclick="@{/save}"> Добавить пользователя</button>
+    <br>
+    <button type="submit"
+            class="btn btn-success"
+            style="padding: 10px 20px; background: #28a745; color: white; text-decoration: none; border-radius: 5px; border: none;">
+        Добавить пользователя
+    </button>
 </form>
 
 </body>

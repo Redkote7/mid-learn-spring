@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+
+
+
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>Таблица</title>
+    <style type="text/css">
+        TABLE {
+            width: 300px; /* Ширина таблицы */
+            border-collapse: collapse; /* Убираем двойные линии между ячейками */
+        }
+        TD, TH {
+            padding: 3px; /* Поля вокруг содержимого таблицы */
+            border: 1px solid black; /* Параметры рамки */
+        }
+        TH {
+            background: #b0e0e6; /* Цвет фона */
+        }
+    </style>
+</head>
+<body>
+<div> Добавить пользователя: </div>
+<form th:action="@{/library/save}" method="post" th:object="${book}">
+    <div>
+        <label>Название книги:</label>
+        <input type="text" th:field="*{bookTitle}" />
+    </div>
+    <div>
+        <label>Автор:</label>
+        <input type="text" th:field="*{author}" />
+    </div>
+    <div>
+        <label>Количество страниц:</label>
+        <input type="number" th:field="*{numberOfPages}" />
+    </div>
+    <div>
+        <label>Стоимость аренды:</label>
+        <input type="number" th:field="*{rent}" />
+    </div>
+    <br>
+    <button type="submit"
+            class="btn btn-success"
+            style="padding: 10px 20px; background: #28a745; color: white; text-decoration: none; border-radius: 5px; border: none;">
+        Добавить книгу
+    </button>
+</form>
+
+</body>
+</html>

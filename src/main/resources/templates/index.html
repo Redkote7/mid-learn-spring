@@ -11,9 +11,20 @@
 <html>
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    <div> Добро пожаловать на главную страницу, список всех пользователей представлен ниже.  </div>
-    <div> </div>
+
     <title>Учебный проект - Главная страница </title>
+    <!-- Шапка -->
+    <header>
+        <h1 th:text="${appName}">Учебный проект</h1>
+        <nav>
+            <a th:href="@{/}">Главная</a> |
+            <a th:href="@{/user}">Мой профиль</a> |
+            <a th:href="@{/logout}">Выйти</a>
+        </nav>
+    </header>
+
+    <h4> Добро пожаловать на главную страницу, список всех пользователей представлен ниже.  </h4>
+    <div> </div>
     <style type="text/css">
         TABLE {
             width: 300px; /* Ширина таблицы */
@@ -24,11 +35,11 @@
             border: 1px solid black; /* Параметры рамки */
         }
         TH {
-            background: #b0e0e6; /* Цвет фона */
+            background: #1b8abb; /* Цвет фона */
         }
     </style>
 </head>
-<body>
+<body style="background-color: lightgrey;">
 
 <table>
     <thead>
@@ -48,11 +59,14 @@
     </tr>
     </tbody>
 </table>
+<br><br>
 
-<img src=https://images.meme-arsenal.com/e860e922bc30fc6eaa30a9908cf27a3c.jpg alt="Котики">
+
+<img src=https://images.meme-arsenal.com/e860e922bc30fc6eaa30a9908cf27a3c.jpg
+     alt="Котики">
 </body>
 
-<a href=/logout> Выйти из учетной записи</a>
+
 
 <div> </div>
 </html>

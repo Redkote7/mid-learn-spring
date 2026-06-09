@@ -18,6 +18,7 @@ public class UserMapper {
         user.setEmail(userEntity.getEmail());
         user.setPassword(userEntity.getPassword());
         user.setAge(userEntity.getAge());
+        user.setRoles(userEntity.getRoles());
         return user;
     }
 
@@ -29,6 +30,7 @@ public class UserMapper {
         userEntity.setEmail(user.getEmail());
         userEntity.setPassword(user.getPassword());
         userEntity.setAge(user.getAge());
+        userEntity.setRoles(user.getRoles());
 
         return userEntity;
     }

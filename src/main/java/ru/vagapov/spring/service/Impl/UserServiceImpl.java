@@ -1,19 +1,19 @@
 package ru.vagapov.spring.service.Impl;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
-import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import ru.vagapov.spring.dao.RoleDao;
 import ru.vagapov.spring.dao.UserDao;
 import ru.vagapov.spring.dto.User;
+import ru.vagapov.spring.entity.RoleEntity;
 import ru.vagapov.spring.entity.UserEntity;
 import ru.vagapov.spring.service.UserService;
 
+import javax.persistence.EntityNotFoundException;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Objects;
 
 import static ru.vagapov.spring.mappers.UserMapper.toDto;
 import static ru.vagapov.spring.mappers.UserMapper.toEntity;
@@ -25,17 +25,23 @@ public class UserServiceImpl implements UserService {
     BCryptPasswordEncoder bCryptPasswordEncoder;
 
     private final UserDao userDao;
+    private final RoleDao roleDao;
 
-    public UserServiceImpl(UserDao userDao) {
+    @Autowired
+    public UserServiceImpl(UserDao userDao, RoleDao roleDao) {
         this.userDao = userDao;
+        this.roleDao = roleDao;
     }
 
     @Override
     @Transactional
     public void createUser(User user) {
         user.setPassword(bCryptPasswordEncoder.encode(user.getPassword()));
+        RoleEntity userRole = roleDao.findById(2L).get();
+        user.getRoles().add(userRole);
         userDao.createUser(toEntity(user));
     }
+
 
     @Override
     @Transactional
@@ -79,4 +85,12 @@ public class UserServiceImpl implements UserService {
         }
         return userList;
     }
+
+    // Временный метод для решения проблем с User - UserEntity
+    @Override
+    public UserEntity findUserEntityByUserName(String userName) {
+        return userDao.findUserByUserName(userName);
+    }
+
+
 }

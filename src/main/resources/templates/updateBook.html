@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+
+
+
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <title>Таблица</title>
+    <style type="text/css">
+        TABLE {
+            width: 300px; /* Ширина таблицы */
+            border-collapse: collapse; /* Убираем двойные линии между ячейками */
+        }
+        TD, TH {
+            padding: 3px; /* Поля вокруг содержимого таблицы */
+            border: 1px solid black; /* Параметры рамки */
+        }
+        TH {
+            background: #b0e0e6; /* Цвет фона */
+        }
+    </style>
+</head>
+<body>
+<div> Изменить данные: </div>
+<form th:action="@{/library/editSave/{id}(id=${book.id})}" method="post" th:object="${book}">
+    <div>
+        <label>Название книги:</label>
+        <input type="text" th:field="*{bookTitle}" />
+    </div>
+    <div>
+        <label>ID книги</label>
+        <input type="number" th:field="*{id}" />
+    </div>
+    <div>
+        <label>Автор:</label>
+        <input type="text" th:field="*{author}" />
+    </div>
+    <div>
+        <label>Количество страниц:</label>
+        <input type="number" th:field="*{numberOfPages}" />
+    </div>
+    <div>
+        <label>Стоимость аренды:</label>
+        <input type="number" th:field="*{rent}" />
+    </div>
+    <div>
+        <label>Количество аренд</label>
+        <input type="number" th:field="*{rentCount}" />
+    </div>
+    <label>Владелец</label>
+    <input type="number" th:field="*{owner}" />
+    </div>
+    <label>Начало аренды</label>
+    <input type="date" th:field="*{startOfRent}" />
+    </div>
+    <label>Конец аренды</label>
+    <input type="date" th:field="*{endOfRent}" />
+    </div>
+    <label>Состояние аренды</label>
+    <input type="text" th:field="*{inRental}" />
+    </div>
+    <button type="submit" th:onclick="@{/library/save}"> Изменить</button>
+</form>
+
+</body>
+</html>

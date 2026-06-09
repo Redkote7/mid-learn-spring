@@ -22,7 +22,7 @@
 </head>
 <body>
 <div> Изменить данные: </div>
-<form th:action="@{/editSave/{id}(id=${user.id})}" method="post" th:object="${user}">
+<form th:action="@{/admin/editSave/{id}(id=${user.id})}" method="post" th:object="${user}">
     <div>
         <label>UserName:</label>
         <input type="text" th:field="*{userName}" />

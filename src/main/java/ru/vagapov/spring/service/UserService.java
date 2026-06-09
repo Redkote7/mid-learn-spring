@@ -9,6 +9,7 @@ import java.util.List;
  * Интерфейс UserService (Сервис) отвечает за бизнес-логику
  */
 public interface UserService {
+
     /**
      * Создание пользователя
      * @param user
@@ -22,19 +23,45 @@ public interface UserService {
      */
     void updateUser(User user, Long id);
 
+    /**
+     * Удаление пользователя по ID
+     * @param id
+     */
     void deleteUser(Long id);
 
     /**
      * Поиск пользователя по ID
      * @param id идентификатор пользователя
-     * @return данные пользователя
+     * @return User - данные пользователя
      */
     User findById(Long id);
 
+    /**
+     * Поиск пользователя по userName
+     * @param userName
+     * @return User - данные пользователя
+     */
     User findUserByUserName(String userName);
 
+    /**
+     * Метод возвращающий список всех пользователей
+     * @return List User
+     */
     List<User> findAll();
 
+    /**
+     * Метод возвращающий список всех пользователей с одинаковой фамилии
+     * @param lastName
+     * @return List User
+     */
     List<User> findAllUsersByLastName(String lastName);
+
+    /**
+     * Поиск пользователя по имени, возвращающий сущность UserEntity (без слоя DTO - User)
+     * Для связи с BookEntity
+     * @param UserName
+     * @return UserEntity
+     */
+    UserEntity findUserEntityByUserName(String UserName);
 
 }

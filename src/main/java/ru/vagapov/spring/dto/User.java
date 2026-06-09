@@ -1,6 +1,10 @@
 package ru.vagapov.spring.dto;
 
+import ru.vagapov.spring.entity.RoleEntity;
+
+import java.util.HashSet;
 import java.util.Objects;
+import java.util.Set;
 
 /**
  *Класс ДТО предназначен для связи и передачи данных между классами UserDaoImpl (ДАО) и UserServiceImpl (Сервисом)
@@ -38,9 +42,14 @@ public class User {
      */
     private Integer age;
 
+    /**
+     * Роли пользователя
+     */
+    private Set<RoleEntity> roles = new HashSet<>();
+
     public User() {}
 
-    public User(Long id, String userName, String lastName, String email, String password, Integer age) {
+    public User(Long id, String userName, String lastName, String email, String password, Integer age, Set<RoleEntity> roles) {
 
         this.id = id;
         this.userName = userName;
@@ -48,6 +57,7 @@ public class User {
         this.email = email;
         this.password = password;
         this.age = age;
+        this.roles = roles;
     }
 
     public Long getId() {
@@ -70,6 +80,12 @@ public class User {
         return password;
     }
 
+    public Integer getAge() {
+        return age;
+    }
+
+    public Set<RoleEntity> getRoles() {return roles;}
+
     public void setId(Long id) {this.id = id;}
 
     public void setUserName(String userName) {
@@ -88,8 +104,7 @@ public class User {
         this.password = password;
     }
 
-    public Integer getAge() {
-        return age;
+    public void setRoles(Set<RoleEntity> roles) {this.roles = roles;
     }
 
     public void setAge(Integer age) {
