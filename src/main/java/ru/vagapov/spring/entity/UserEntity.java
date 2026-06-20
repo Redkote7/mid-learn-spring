@@ -131,6 +131,8 @@ public class UserEntity implements UserDetails {
         return age;
     }
 
+    public List<BookEntity> getBooks() {return books;}
+
     public Set<RoleEntity> getRoles() {
         return roles;
     }
@@ -158,5 +160,8 @@ public class UserEntity implements UserDetails {
     public void setAge(Integer age) {
         this.age = age;
     }
+
     public void setRoles(Set <RoleEntity> roles) {this.roles = roles;}
+
+    public void setBooks(List <BookEntity> books) {this.books = books;}
 }

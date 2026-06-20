@@ -22,15 +22,13 @@
 </head>
 <body>
 <div> Изменить данные: </div>
-<form th:action="@{/library/editSave/{id}(id=${book.id})}" method="post" th:object="${book}">
+<form th:action="@{/admin/library/editSave/{id}(id=${book.id})}" method="post" th:object="${book}">
     <div>
         <label>Название книги:</label>
         <input type="text" th:field="*{bookTitle}" />
     </div>
-    <div>
-        <label>ID книги</label>
-        <input type="number" th:field="*{id}" />
-    </div>
+
+
     <div>
         <label>Автор:</label>
         <input type="text" th:field="*{author}" />
@@ -41,25 +39,12 @@
     </div>
     <div>
         <label>Стоимость аренды:</label>
-        <input type="number" th:field="*{rent}" />
+        <input type="number" th:field="*{rentPrice}" />
     </div>
-    <div>
-        <label>Количество аренд</label>
-        <input type="number" th:field="*{rentCount}" />
-    </div>
-    <label>Владелец</label>
-    <input type="number" th:field="*{owner}" />
-    </div>
-    <label>Начало аренды</label>
-    <input type="date" th:field="*{startOfRent}" />
-    </div>
-    <label>Конец аренды</label>
-    <input type="date" th:field="*{endOfRent}" />
-    </div>
-    <label>Состояние аренды</label>
-    <input type="text" th:field="*{inRental}" />
-    </div>
-    <button type="submit" th:onclick="@{/library/save}"> Изменить</button>
+
+
+
+    <button type="submit" th:onclick="@{/admin/library/save}"> Изменить</button>
 </form>
 
 </body>

@@ -63,11 +63,11 @@ public class BookEntity {
         this.numberOfPages = numberOfPages;
     }
 
-    public int getRent() {
+    public int getRentPrice() {
         return rentPrice;
     }
 
-    public void setRent(int rent) {
+    public void setRentPrice(int rentPrice) {
         this.rentPrice = rentPrice;
     }
 

@@ -16,6 +16,7 @@
         <nav>
             <a th:href="@{/}">Главная</a> |
             <a th:href="@{/user}">Мой профиль</a> |
+            <a th:href="@{/library}">Библиотека</a> |
             <a th:href="@{/logout}">Выйти</a>
         </nav>
     </header>
@@ -23,7 +24,7 @@
     <div>Добро пожаловать,  <td><span th:text="${user.getUserName()}"> UserName </span></td> </div>
     <br>
     <div> Ваши данные:  </div>
-    <title>Учебный проект - Главная страница </title>
+    <title>Страница пользователя</title>
     <style type="text/css">
         TABLE {
             width: 300px; /* Ширина таблицы */
@@ -56,6 +57,50 @@
         <td><span th:text="${user.getEmail()}"> Email </span></td>
         <td><span th:text="${user.getAge()}"> Age </span></td>
 
+    </tbody>
+</table>
+<br>
+<div> Ваши книги в аренде:  </div>
+
+<table>
+    <thead>
+    <tr>
+        <th> Название книги</th>
+        <th> Автор</th>
+        <th> Количество страниц</th>
+        <th> Стоимость аренды, руб</th>
+        <th> Начало аренды</th>
+        <th> Конец аренды</th>
+        <th> Сколько раз арендовали</th>
+        <th> Вернуть книгу</th>
+    </tr>
+    </thead>
+    <tbody>
+
+    <!-- Проверка на пустой список -->
+    <tr th:if="${#lists.isEmpty(books)}">
+        <td colspan="8" style="text-align: center; padding: 20px;">
+            <em>Книги не найдены</em>
+        </td>
+    </tr>
+
+    <tr th:each="book : ${books}">
+        <td><span th:text="${book.bookTitle ?: 'Не указано'}"> Book Title </span></td>
+        <td><span th:text="${book.author ?: 'Не указано'}"> Author </span></td>
+        <td><span th:text="${book.numberOfPages ?: 'Не указано'}"> Number of pages </span></td>
+        <td><span th:text="${book.rentPrice ?: 'Не указано'}"> Rent Price</span></td>
+        <td><span th:text="${book.startOfRent ?: '-'}"> Start of rent </span></td>
+        <td><span th:text="${book.endOfRent ?: '-'}"> End of rent </span></td>
+        <td><span th:text="${book.rentCount ?: 'Не указано'}"> Rent count </span></td>
+        <td>
+           <span>
+               <form th:action="@{/library/return/{id}(id=${book.id})}" method="post">
+        <button type="submit">Вернуть книгу</button>
+    </form>
+           </span>
+
+        </td>
+    </tr>
     </tbody>
 </table>
 

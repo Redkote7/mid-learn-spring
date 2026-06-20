@@ -15,10 +15,11 @@
     <title>Учебный проект - Главная страница </title>
     <!-- Шапка -->
     <header>
-        <h1 th:text="${appName}">Учебный проект</h1>
+        <h2 th:text="${appName}">Учебный проект</h2>
         <nav>
             <a th:href="@{/}">Главная</a> |
             <a th:href="@{/user}">Мой профиль</a> |
+            <a th:href="@{/library}">Библиотека</a> |
             <a th:href="@{/logout}">Выйти</a>
         </nav>
     </header>

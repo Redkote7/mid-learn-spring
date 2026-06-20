@@ -4,8 +4,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
+import ru.vagapov.spring.dto.Book;
 import ru.vagapov.spring.dto.User;
-import ru.vagapov.spring.entity.UserEntity;
+import ru.vagapov.spring.service.BookService;
 import ru.vagapov.spring.service.UserService;
 
 import java.security.Principal;
@@ -16,6 +17,8 @@ public class UserController {
 
     @Autowired
     private UserService userService;
+    @Autowired
+    private BookService bookService;
 
     @GetMapping("/")
     public String home(Model model) {
@@ -56,11 +59,16 @@ public class UserController {
     return "redirect:/admin";
     }
 
-
     @GetMapping("/user")
     public String userPage(Principal principal, Model model) {
-        User user = userService.findUserByUserName(principal.getName());
+        String username = principal.getName();
+
+        User user = userService.findUserByUserName(username);
         model.addAttribute("user", user);
+
+        List<Book> bookList = bookService.findByOwnerUserName(username);
+        model.addAttribute("books", bookList);
+
         return "user";
     }
 

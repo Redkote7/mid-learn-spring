@@ -11,9 +11,10 @@ import ru.vagapov.spring.entity.RoleEntity;
 import ru.vagapov.spring.entity.UserEntity;
 import ru.vagapov.spring.service.UserService;
 
-import javax.persistence.EntityNotFoundException;
+
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 import static ru.vagapov.spring.mappers.UserMapper.toDto;
 import static ru.vagapov.spring.mappers.UserMapper.toEntity;

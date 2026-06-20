@@ -1,11 +1,9 @@
 <!DOCTYPE html>
-
-
-
-<html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="https://www.thymeleaf.org">
 <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-    <title>Таблица</title>
+    <meta charset="UTF-8">
+    <title>Добавление книгу в библиотеку</title>
     <style type="text/css">
         TABLE {
             width: 300px; /* Ширина таблицы */
@@ -21,10 +19,11 @@
     </style>
 </head>
 <body>
-<div> Добавить пользователя: </div>
-<form th:action="@{/library/save}" method="post" th:object="${book}">
+<h3> Добавить книгу: </h3>
+<form th:action="@{/admin/library/save}" method="post" th:object="${book}">
     <div>
         <label>Название книги:</label>
+        <br>
         <input type="text" th:field="*{bookTitle}" />
     </div>
     <div>
@@ -37,7 +36,7 @@
     </div>
     <div>
         <label>Стоимость аренды:</label>
-        <input type="number" th:field="*{rent}" />
+        <input type="number" th:field="*{rentPrice}" />
     </div>
     <br>
     <button type="submit"

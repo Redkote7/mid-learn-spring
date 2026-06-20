@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<!--<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">-->
+<!--<html lang="en">-->
+<!--<head>-->
+<!--    <meta charset="UTF-8">-->
+<!--    <title>Cars</title>-->
+<!--</head>-->
+<!--<body>-->
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="https://www.thymeleaf.org/">
+<head>
+    <meta charset="UTF-8">
+    <title>Библиотека книг</title>
+
+    <style type="text/css">
+        TABLE {
+            width: 300px; /* Ширина таблицы */
+            border-collapse: collapse; /* Убираем двойные линии между ячейками */
+        }
+        TD, TH {
+            padding: 3px; /* Поля вокруг содержимого таблицы */
+            border: 1px solid black; /* Параметры рамки */
+        }
+        TH {
+            background: #1b8abb; /* Цвет фона */
+        }
+    </style>
+</head>
+<body style="background-color: lightgrey;">
+
+<!-- Шапка -->
+<header>
+    <h1 th:text="${appName}">Библиотека</h1>
+    <nav>
+        <a th:href="@{/}">Главная</a> |
+        <a th:href="@{/user}">Мой профиль</a> |
+        <a th:href="@{/library}">Библиотека</a> |
+        <a th:href="@{/logout}">Выйти</a>
+    </nav>
+</header>
+
+<h4> Добро пожаловать в онлайн-библиотеку, список всех книг представлен ниже.  </h4>
+
+<table>
+    <thead>
+    <tr>
+        <th> Название книги </th>
+        <th> Автор </th>
+        <th> Количество страниц </th>
+        <th> Стоимость аренды, руб </th>
+        <th> Начало аренды </th>
+        <th> Конец аренды </th>
+        <th> Сколько раз арендовали </th>
+        <th> Кто арендовал </th>
+        <th> Изменить </th>
+        <th> Удалить </th>
+    </tr>
+    </thead>
+    <tbody>
+
+    <!-- Проверка на пустой список -->
+    <tr th:if="${#lists.isEmpty(books)}">
+        <td colspan="8" style="text-align: center; padding: 20px;">
+            <em>Книги не найдены</em>
+        </td>
+    </tr>
+
+    <tr th:each="book : ${books}">
+        <td><span th:text="${book.bookTitle ?: 'Не указано'}"> Book Title </span></td>
+        <td><span th:text="${book.author ?: 'Не указано'}"> Author </span></td>
+        <td><span th:text="${book.numberOfPages ?: 'Не указано'}"> Number of pages </span></td>
+        <td><span th:text="${book.rentPrice ?: 'Не указано'}"> Rent Price</span></td>
+        <td><span th:text="${book.startOfRent ?: '-'}"> Start of rent </span></td>
+        <td><span th:text="${book.endOfRent ?: '-'}"> End of rent </span></td>
+        <td><span th:text="${book.rentCount ?: 'Не указано'}"> Rent count </span></td>
+        <td>
+            <span th:if="${!book.inRental}" th:text="'Не арендовано'"> </span>
+            <span th:if="${book.inRental}" th:text="${book.owner != null ? 'Арендовано пользователем: ' + book.owner.userName: ''}">
+
+            </span>
+        </td>
+        <td><a th:href="@{library/edit/{id}(id=${book.id})}" class="btn btn-danger">Изменить</a></td>
+        <td><a th:href="@{library/delete/{id}(id=${book.id})}" class="btn btn-danger">Удалить</a></td>
+    </tr>
+    </tbody>
+</table>
+<br><br>
+
+<a th:href="@{/admin/library/new}"
+   class="btn btn-success"
+   style="padding: 10px 20px; background: #28a745; color: white; text-decoration: none; border-radius: 5px; display: inline-block;">
+    Добавить книгу
+
+</a>
+
+</body>
+</html>
+

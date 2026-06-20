@@ -1,6 +1,7 @@
 package ru.vagapov.spring.service;
 
-import ru.vagapov.spring.entity.BookEntity;
+import ru.vagapov.spring.dto.Book;
+import ru.vagapov.spring.dto.User;
 
 import java.util.List;
 
@@ -13,19 +14,19 @@ public interface BookService {
      * Метод возвращающий список всех книг
      * @return список книг
      */
-    List<BookEntity> findAll();
+    List<Book> findAll();
 
     /**
      * Метод добавляющий новую книгу
-     * @param bookEntity
+     * @param book
      */
-    void createBook(BookEntity bookEntity);
+    void createBook(Book book);
 
     /**
      * Метод обновляющий данные книги
-     * @param bookEntity
+     * @param book
      */
-    void updateBook(BookEntity bookEntity);
+    void updateBook(Long id, Book book);
 
     /**
      * Метод удаляющий книгу по ID
@@ -36,16 +37,16 @@ public interface BookService {
     /**
      * Метод ищущий книгу по названию
      * @param bookTitle
-     * @return
+     * @return Book
      */
-    BookEntity findBookByTitle(String bookTitle);
+    Book findBookByTitle(String bookTitle);
 
     /**
      * Метод ищущий книгу по ID
      * @param id
      * @return
      */
-    BookEntity findBookById(Long id);
+    Book findBookById(Long id);
 
     /**
      * Метод, чтобы взять книгу в аренду по ID
@@ -59,4 +60,5 @@ public interface BookService {
      */
     void returnBook(Long id);
 
+    List<Book> findByOwnerUserName (String username);
 }

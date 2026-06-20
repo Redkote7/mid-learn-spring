@@ -4,11 +4,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
-import ru.vagapov.spring.dto.User;
-import ru.vagapov.spring.entity.BookEntity;
+import ru.vagapov.spring.dto.Book;
 import ru.vagapov.spring.service.BookService;
-import ru.vagapov.spring.service.UserService;
 
+import java.security.Principal;
 import java.util.List;
 
 @Controller
@@ -19,41 +18,58 @@ public class BookController {
 
     @GetMapping("/library")
     public String bookLibrary(Model model) {
-        List<BookEntity> books = bookService.findAll();
+        List<Book> books = bookService.findAll();
         model.addAttribute("books", books);
         return "library";
     }
 
-    @RequestMapping("/library/new")
+    @GetMapping("/admin/library")
+    public String adminLibrary(Model model) {
+        List<Book> books = bookService.findAll();
+        model.addAttribute("books", books);
+        return "admin-lib";
+    }
+
+    @GetMapping("/admin/library/new")
     public String newBookForm(Model model) {
-        BookEntity book= new BookEntity();
-        model.addAttribute("book", book);
+        model.addAttribute("book", new Book());
         return "createBook";
     }
 
-    @RequestMapping(value = "/library/save", method = RequestMethod.POST)
-    public String saveUser(@ModelAttribute("book") BookEntity book) {
+    @PostMapping("/admin/library/save")
+    public String saveBook(@ModelAttribute Book book) {
         bookService.createBook(book);
-        return "redirect:/library";
+        return "redirect:/admin/library";
     }
 
-    @RequestMapping("/library/delete/{id}")
+    @GetMapping("/admin/library/delete/{id}")
     public String delete(@PathVariable Long id) {
         bookService.deleteBook(id);
-        return "redirect:/library";
+        return "redirect:/admin/library";
     }
 
-    @RequestMapping("/library/edit/{id}")
+    @GetMapping("/admin/library/edit/{id}")
     public String edit(@PathVariable Long id, Model model) {
-        BookEntity book = bookService.findBookById(id);
-        model.addAttribute("book", book);
+        model.addAttribute("book", bookService.findBookById(id));
         return "updateBook";
     }
 
-    @PostMapping("/library/editSave/{id}")
-    public String editBook(@PathVariable Long id, @ModelAttribute BookEntity book) {
-        bookService.updateBook(book);
+    @PostMapping("/admin/library/editSave/{id}")
+    public String editBook(@PathVariable Long id, @ModelAttribute Book book) {
+        bookService.updateBook(id, book);
+        return "redirect:/admin/library";
+    }
+
+    @PostMapping("/library/rent/{id}")
+    public String rentBook(@PathVariable Long id) {
+        bookService.rentBook(id);
         return "redirect:/library";
+    }
+
+    @PostMapping("/library/return/{id}")
+    public String returnBook(@PathVariable Long id) {
+        bookService.returnBook(id);
+        return "redirect:/user";
     }
 
 }

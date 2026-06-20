@@ -6,9 +6,9 @@ import ru.vagapov.spring.dto.User;
 public class UserMapper {
 
     /**
-     * Объект из сущности в ДТО
+     * Объект из сущности UserEntity в ДТО User
      * @param userEntity
-     * @return
+     * @return User
      */
     public static User toDto(UserEntity userEntity) {
         User user = new User();

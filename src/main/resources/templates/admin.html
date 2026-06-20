@@ -13,10 +13,11 @@
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
     <title>Учебный проект - Главная страница </title>
     <header>
-        <h2 th:text="${appName}">Учебный проект</h2>
+        <h2 th:text="${appName}">Админ-панель</h2>
         <nav>
             <a th:href="@{/}">Главная</a> |
             <a th:href="@{/user}">Мой профиль</a> |
+            <a th:href="@{/library}">Библиотека</a> |
             <a th:href="@{/logout}">Выйти</a>
         </nav>
     </header>
@@ -72,5 +73,10 @@
     Добавить пользователя
 </a>
 
+<a th:href="@{/admin/library}"
+   class="btn btn-success"
+   style="padding: 10px 20px; background: #6666ff; color: white; text-decoration: none; border-radius: 5px; display: inline-block;">
+    Настройка библиотеки
+</a>
 
 </html>
